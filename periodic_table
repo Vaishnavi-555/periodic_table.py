@@ -1,0 +1,106 @@
+import tkinter as tk
+from tkinter import messagebox
+
+elements_list = [
+("H","Hydrogen"),("He","Helium"),
+("Li","Lithium"),("Be","Beryllium"),
+("B","Boron"),("C","Carbon"),("N","Nitrogen"),("O","Oxygen"),
+("F","Fluorine"),("Ne","Neon"),
+("Na","Sodium"),("Mg","Magnesium"),
+("Al","Aluminium"),("Si","Silicon"),("P","Phosphorus"),("S","Sulfur"),
+("Cl","Chlorine"),("Ar","Argon"),
+
+("K","Potassium"),("Ca","Calcium"),("Sc","Scandium"),("Ti","Titanium"),
+("V","Vanadium"),("Cr","Chromium"),("Mn","Manganese"),("Fe","Iron"),
+("Co","Cobalt"),("Ni","Nickel"),("Cu","Copper"),("Zn","Zinc"),
+
+("Ga","Gallium"),("Ge","Germanium"),("As","Arsenic"),("Se","Selenium"),
+("Br","Bromine"),("Kr","Krypton"),
+
+("Rb","Rubidium"),("Sr","Strontium"),("Y","Yttrium"),("Zr","Zirconium"),
+("Nb","Niobium"),("Mo","Molybdenum"),("Tc","Technetium"),("Ru","Ruthenium"),
+("Rh","Rhodium"),("Pd","Palladium"),("Ag","Silver"),("Cd","Cadmium"),
+
+("In","Indium"),("Sn","Tin"),("Sb","Antimony"),("Te","Tellurium"),
+("I","Iodine"),("Xe","Xenon"),
+
+("Cs","Cesium"),("Ba","Barium"),
+
+("La","Lanthanum"),("Ce","Cerium"),("Pr","Praseodymium"),("Nd","Neodymium"),
+("Pm","Promethium"),("Sm","Samarium"),("Eu","Europium"),("Gd","Gadolinium"),
+("Tb","Terbium"),("Dy","Dysprosium"),("Ho","Holmium"),("Er","Erbium"),
+("Tm","Thulium"),("Yb","Ytterbium"),("Lu","Lutetium"),
+
+("Hf","Hafnium"),("Ta","Tantalum"),("W","Tungsten"),("Re","Rhenium"),
+("Os","Osmium"),("Ir","Iridium"),("Pt","Platinum"),("Au","Gold"),
+("Hg","Mercury"),
+
+("Tl","Thallium"),("Pb","Lead"),("Bi","Bismuth"),("Po","Polonium"),
+("At","Astatine"),("Rn","Radon"),
+
+("Fr","Francium"),("Ra","Radium"),
+
+("Ac","Actinium"),("Th","Thorium"),("Pa","Protactinium"),("U","Uranium"),
+("Np","Neptunium"),("Pu","Plutonium"),("Am","Americium"),("Cm","Curium"),
+("Bk","Berkelium"),("Cf","Californium"),("Es","Einsteinium"),("Fm","Fermium"),
+("Md","Mendelevium"),("No","Nobelium"),("Lr","Lawrencium"),
+
+("Rf","Rutherfordium"),("Db","Dubnium"),("Sg","Seaborgium"),
+("Bh","Bohrium"),("Hs","Hassium"),("Mt","Meitnerium"),
+("Ds","Darmstadtium"),("Rg","Roentgenium"),("Cn","Copernicium"),
+
+("Nh","Nihonium"),("Fl","Flerovium"),("Mc","Moscovium"),
+("Lv","Livermorium"),("Ts","Tennessine"),("Og","Oganesson")
+]
+
+# create atomic number mapping
+elements = {sym: {"name": name, "number": i+1} for i,(sym,name) in enumerate(elements_list)}
+
+def show_element(symbol):
+    data = elements[symbol]
+    messagebox.showinfo(
+        "Element Info",
+        f"Name: {data['name']}\nSymbol: {symbol}\nAtomic Number: {data['number']}"
+    )
+
+# ----------------------------
+# MAIN WINDOW
+# ----------------------------
+
+root = tk.Tk()
+root.title("Periodic Table - 118 Elements")
+root.geometry("1000x600")
+root.config(bg="white")
+
+title = tk.Label(root, text="Full Periodic Table (118 Elements)",
+                 font=("Arial", 18, "bold"), bg="white")
+title.pack(pady=10)
+
+frame = tk.Frame(root, bg="white")
+frame.pack()
+
+# ----------------------------
+# GRID LAYOUT (simple row flow)
+# ----------------------------
+
+row = 0
+col = 0
+
+for symbol, name in elements_list:
+    btn = tk.Button(
+        frame,
+        text=symbol,
+        width=5,
+        height=2,
+        bg="black",
+        fg="white",
+        command=lambda s=symbol: show_element(s)
+    )
+    btn.grid(row=row, column=col, padx=2, pady=2)
+
+    col += 1
+    if col > 17:   # table width
+        col = 0
+        row += 1
+
+root.mainloop()
